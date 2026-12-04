@@ -60,7 +60,7 @@ def main():
         print(C_WARN + "Exited." + RST); return
 
     import threading
-    from awing import get_gateway_status, _update_session_remaining, _set_status
+    from awing import has_internet, get_gateway_status, _update_session_remaining, _set_status
     def _init_status_bg():
         try:
             if has_internet(settings, timeout=1.5):

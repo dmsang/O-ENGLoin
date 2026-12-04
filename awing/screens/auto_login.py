@@ -36,8 +36,8 @@ def _auto_login_worker(settings, stop_event, is_bg=False):
 
         # 2. Instant auto-reconnect when session has just expired (rem <= 0)
         if rem is not None and rem <= 0:
-            if has_internet(settings, timeout=0.6):
-                st_data = get_gateway_status(settings, timeout=0.8)
+            if has_internet(settings, timeout=1.0):
+                st_data = get_gateway_status(settings, timeout=1.2)
                 real_rem = st_data.get("remaining_sec")
                 if real_rem is not None and real_rem > 0:
                     _update_session_remaining(real_rem)
@@ -55,8 +55,11 @@ def _auto_login_worker(settings, stop_event, is_bg=False):
                 _set_status("ONLINE")
                 _add_log("OK", f"{prefix}Reconnected in {dur:.1f}s! Session renewed.")
                 st_data = get_gateway_status(settings, timeout=1.2)
-                if "remaining_sec" in st_data:
-                    _update_session_remaining(st_data["remaining_sec"])
+                new_rem = st_data.get("remaining_sec")
+                if new_rem is not None and new_rem > 0:
+                    _update_session_remaining(new_rem)
+                else:
+                    _update_session_remaining(None)
                 last_sync[0] = time.time()
                 continue
             else:

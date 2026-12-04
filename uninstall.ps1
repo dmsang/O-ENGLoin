@@ -1,5 +1,5 @@
 # AWING Auto Login - Uninstaller
-# Usage: irm https://raw.githubusercontent.com/dmsang/O-ENGLoin/v1.0.11/uninstall.ps1 | iex
+# Usage: irm https://raw.githubusercontent.com/dmsang/O-ENGLoin/v1.0.12/uninstall.ps1 | iex
 
 $ErrorActionPreference = "SilentlyContinue"
 
